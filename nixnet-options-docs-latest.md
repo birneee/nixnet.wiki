@@ -1269,7 +1269,7 @@ string
 
 
 
-Scripts to run in this namespace, launched in parallel\.
+Scripts to run in this namespace\. Background scripts are launched in parallel; foreground scripts run sequentially after all background scripts are started\.
 
 
 
@@ -1311,7 +1311,7 @@ list of package
 
 
 
-Wait for this script to finish before stopping the testbed\.
+Wait for this script to finish before stopping the testbed\. Only applies to background scripts\.
 
 
 
@@ -1345,7 +1345,7 @@ string
 
 
 
-Run this script in the foreground without output redirection\. Runs after all background scripts are started\.
+Run this script in the foreground without output redirection\. Runs after all background scripts are started\. Use for interactive shells or tools that require a terminal\.
 
 
 
@@ -2190,7 +2190,7 @@ null
 
 
 
-Default working directory for all namespace scripts\.
+Default working directory for all namespace scripts\. Created if absent\. If the path contains ` {} `, it is replaced at runtime with a two-digit zero-padded run index (default ` 00 `), e\.g\. ` "./out/{}" ` with ` sudo nix run . 5 ` uses ` ./out/05 `\. Pass a range to run multiple times: ` sudo nix run . 1-5 `\.
 
 
 
