@@ -86,7 +86,8 @@ list of string
 
 
 
-Global default MTU for all veth interfaces\. Can be overridden per interface via networking\.interfaces\.
+MTU size for packets leaving the interface\. Leave empty to use the default\.
+Same type as NixOS networking\.interfaces\.\<name>\.mtu\. Global default for all interfaces\. Can be overridden per veth via veths\.\*\.mtu or per interface via networking\.interfaces\.\<name>\.mtu\.
 
 
 
@@ -99,6 +100,14 @@ null or signed integer
 
 ```nix
 null
+```
+
+
+
+*Example:*
+
+```nix
+9000
 ```
 
 
@@ -193,12 +202,11 @@ submodule
 
 The default gateway\. It can be left empty if it is auto-detected through DHCP\.
 It can be specified as a string or an option set along with a network interface\.
-Same type as NixOS networking\.defaultGateway\.
 
 
 
 *Type:*
-null or ((submodule) or string convertible to it)
+null or (submodule)
 
 
 
@@ -206,18 +214,6 @@ null or ((submodule) or string convertible to it)
 
 ```nix
 null
-```
-
-
-
-*Example:*
-
-```nix
-{
-  address = "131.211.84.1";
-  interface = "enp3s0";
-  source = "131.211.84.2";
-}
 ```
 
 
@@ -232,9 +228,6 @@ The default gateway address\.
 
 *Type:*
 string
-
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
 
 
 
@@ -265,9 +258,6 @@ null
 "enp0s3"
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.defaultGateway\.metric
@@ -297,9 +287,6 @@ null
 42
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.defaultGateway\.source
@@ -321,9 +308,6 @@ null or string
 null
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.defaultGateway6
@@ -332,12 +316,11 @@ null
 
 The default ipv6 gateway\. It can be left empty if it is auto-detected through DHCP\.
 It can be specified as a string or an option set along with a network interface\.
-Same type as NixOS networking\.defaultGateway6\.
 
 
 
 *Type:*
-null or ((submodule) or string convertible to it)
+null or (submodule)
 
 
 
@@ -345,18 +328,6 @@ null or ((submodule) or string convertible to it)
 
 ```nix
 null
-```
-
-
-
-*Example:*
-
-```nix
-{
-  address = "2001:4d0:1e04:895::1";
-  interface = "enp3s0";
-  source = "2001:4d0:1e04:895::2";
-}
 ```
 
 
@@ -371,9 +342,6 @@ The default gateway address\.
 
 *Type:*
 string
-
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
 
 
 
@@ -404,9 +372,6 @@ null
 "enp0s3"
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.defaultGateway6\.metric
@@ -436,9 +401,6 @@ null
 42
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.defaultGateway6\.source
@@ -460,9 +422,6 @@ null or string
 null
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces
@@ -474,7 +433,6 @@ The configuration for each network interface\.
 Please note that ` systemd.network.netdevs ` has more features
 and is better maintained\. When building new things, it is advised to
 use that instead\.
-Same type as NixOS networking\.interfaces\.
 
 
 
@@ -533,33 +491,11 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4
-
-
-
-Same type as NixOS networking\.interfaces\.\<name>\.ipv4\.
-
-
-
-*Type:*
-submodule
-
-
-
-*Default:*
-
-```nix
-{ }
-```
-
-
-
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses
 
 
 
 List of IPv4 addresses that will be statically assigned to the interface\.
-Same type as NixOS networking\.interfaces\.\<name>\.ipv4\.addresses\.
 
 
 
@@ -576,23 +512,6 @@ list of (submodule)
 
 
 
-*Example:*
-
-```nix
-[
-  {
-    address = "10.0.0.1";
-    prefixLength = 16;
-  }
-  {
-    address = "192.168.1.1";
-    prefixLength = 24;
-  }
-]
-```
-
-
-
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses\.\*\.address
 
 
@@ -604,9 +523,6 @@ interface using DHCP\.
 
 *Type:*
 string
-
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
 
 
 
@@ -621,9 +537,6 @@ bits in the prefix (` 24 `)\.
 
 *Type:*
 integer between 0 and 32 (both inclusive)
-
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
 
 
 
@@ -642,7 +555,6 @@ If you want consistency between the two implementations,
 set the scope of the route manually with
 ` networking.interfaces.eth0.ipv4.routes = [{ options.scope = "global"; }] `
 for example\.
-Same type as NixOS networking\.interfaces\.\<name>\.ipv4\.routes\.
 
 
 
@@ -659,24 +571,6 @@ list of (submodule)
 
 
 
-*Example:*
-
-```nix
-[
-  {
-    address = "10.0.0.0";
-    prefixLength = 16;
-  }
-  {
-    address = "192.168.2.0";
-    prefixLength = 24;
-    via = "192.168.1.1";
-  }
-]
-```
-
-
-
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.address
 
 
@@ -687,9 +581,6 @@ IPv4 address of the network\.
 
 *Type:*
 string
-
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
 
 
 
@@ -729,9 +620,6 @@ attribute set of string
 }
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.prefixLength
@@ -745,9 +633,6 @@ bits in the prefix (` 24 `)\.
 
 *Type:*
 integer between 0 and 32 (both inclusive)
-
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
 
 
 
@@ -776,9 +661,6 @@ null or one of “unicast”, “local”, “broadcast”, “multicast”
 null
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.via
@@ -800,30 +682,6 @@ null or string
 null
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
-
-
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6
-
-
-
-Same type as NixOS networking\.interfaces\.\<name>\.ipv6\.
-
-
-
-*Type:*
-submodule
-
-
-
-*Default:*
-
-```nix
-{ }
-```
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.addresses
@@ -831,7 +689,6 @@ submodule
 
 
 List of IPv6 addresses that will be statically assigned to the interface\.
-Same type as NixOS networking\.interfaces\.\<name>\.ipv6\.addresses\.
 
 
 
@@ -844,23 +701,6 @@ list of (submodule)
 
 ```nix
 [ ]
-```
-
-
-
-*Example:*
-
-```nix
-[
-  {
-    address = "fdfd:b3f0:482::1";
-    prefixLength = 48;
-  }
-  {
-    address = "2001:1470:fffd:2098::e006";
-    prefixLength = 64;
-  }
-]
 ```
 
 
@@ -877,9 +717,6 @@ interface using DHCP\.
 *Type:*
 string
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.addresses\.\*\.prefixLength
@@ -894,9 +731,6 @@ bits in the prefix (` 64 `)\.
 *Type:*
 integer between 0 and 128 (both inclusive)
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes
@@ -904,7 +738,6 @@ integer between 0 and 128 (both inclusive)
 
 
 List of extra IPv6 static routes that will be assigned to the interface\.
-Same type as NixOS networking\.interfaces\.\<name>\.ipv6\.routes\.
 
 
 
@@ -921,24 +754,6 @@ list of (submodule)
 
 
 
-*Example:*
-
-```nix
-[
-  {
-    address = "fdfd:b3f0::";
-    prefixLength = 48;
-  }
-  {
-    address = "2001:1470:fffd:2098::";
-    prefixLength = 64;
-    via = "fdfd:b3f0::1";
-  }
-]
-```
-
-
-
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.address
 
 
@@ -949,9 +764,6 @@ IPv6 address of the network\.
 
 *Type:*
 string
-
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
 
 
 
@@ -991,9 +803,6 @@ attribute set of string
 }
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.prefixLength
@@ -1007,9 +816,6 @@ bits in the prefix (` 64 `)\.
 
 *Type:*
 integer between 0 and 128 (both inclusive)
-
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
 
 
 
@@ -1038,9 +844,6 @@ null or one of “unicast”, “local”, “broadcast”, “multicast”
 null
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.via
@@ -1062,9 +865,6 @@ null or string
 null
 ```
 
-*Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/tasks/network-interfaces.nix)
-
 
 
 ## namespaces\.\<name>\.networking\.interfaces\.\<name>\.mtu
@@ -1072,7 +872,7 @@ null
 
 
 MTU size for packets leaving the interface\. Leave empty to use the default\.
-Same type as NixOS networking\.interfaces\.\<name>\.mtu\.
+Same type as NixOS networking\.interfaces\.\<name>\.mtu\. Overrides veth-level and top-level mtu\.
 
 
 
@@ -1467,27 +1267,6 @@ false
 
 
 
-## namespaces\.\<name>\.stdout
-
-
-
-Enable script output from the console\. Overrides top-level stdout\.
-
-
-
-*Type:*
-null or boolean
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
 ## namespaces\.\<name>\.sysctl
 
 
@@ -1499,7 +1278,6 @@ parameters names must be enclosed in quotes
 ` vm.swappiness `)\.  The value of each
 parameter may be a string, integer, boolean, or null
 (signifying the option will not appear at all)\.
-Same type as NixOS boot\.kernel\.sysctl\.
 
 
 
@@ -1678,6 +1456,82 @@ string
 
 
 
+## scripts
+
+
+
+Scripts to run in the testbed context (outside any network namespace)\. Background scripts are launched in parallel with namespace scripts; foreground scripts run sequentially after all background scripts are started\.
+
+
+
+*Type:*
+list of (submodule)
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+
+
+## scripts\.\*\.await
+
+
+
+Wait for this script to finish before stopping the testbed\. Only applies to background scripts\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+## scripts\.\*\.exec
+
+
+
+Script to run in the testbed context (no network namespace)\. May be multi-line\.
+
+
+
+*Type:*
+string
+
+
+
+## scripts\.\*\.foreground
+
+
+
+Run this script in the foreground without output redirection\. Runs after all background scripts are started\. Use for interactive shells or tools that require a terminal\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
 ## shareEnv
 
 
@@ -1783,27 +1637,6 @@ false
 
 
 
-## stdout
-
-
-
-Enable script output from the console for all namespaces\. Can be overridden per namespace\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-true
-```
-
-
-
 ## sysctl
 
 
@@ -1815,7 +1648,7 @@ parameters names must be enclosed in quotes
 ` vm.swappiness `)\.  The value of each
 parameter may be a string, integer, boolean, or null
 (signifying the option will not appear at all)\.
-Same type as NixOS boot\.kernel\.sysctl\. Can be overridden per namespace\.
+Can be overridden per namespace\.
 
 
 
