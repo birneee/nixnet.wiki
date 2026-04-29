@@ -1,26 +1,5 @@
 # NixNet Options
 
-## packages
-
-
-
-Packages prepended to PATH for testbed hooks (preSetup, postSetup, preRun, postRun)\. Not automatically available to scripts; set sharePath on a script to inherit these\.
-
-
-
-*Type:*
-list of package
-
-
-
-*Default:*
-
-```nix
-[ ]
-```
-
-
-
 ## arp
 
 Global default ARP setting for all interfaces\.
@@ -133,6 +112,34 @@ string
 
 
 
+## namespacePackages
+
+
+
+Packages prepended to PATH for all namespaces\. Lower priority than namespace-level packages\. Defaults to a set of standard tools; extend with ` lib.mkOptionDefault [ yourPkg ] `\.
+
+
+
+*Type:*
+list of package
+
+
+
+*Default:*
+
+```nix
+[
+  <derivation bash-interactive-5.3p9>
+  <derivation coreutils-9.10>
+  <derivation gnused-4.9>
+  <derivation iproute2-6.18.0>
+  <derivation procps-4.0.6>
+  <derivation util-linux-2.41.3>
+]
+```
+
+
+
 ## namespaces
 
 
@@ -158,7 +165,7 @@ attribute set of (submodule)
 
 
 
-Packages prepended to PATH for all scripts in this namespace\.
+Packages prepended to PATH for all scripts in this namespace\. Takes precedence over namespacePackages\.
 
 
 
@@ -1086,27 +1093,6 @@ list of (submodule)
 
 
 
-## namespaces\.\<name>\.scripts\.\*\.packages
-
-
-
-Packages prepended to PATH for this script only\.
-
-
-
-*Type:*
-list of package
-
-
-
-*Default:*
-
-```nix
-[ ]
-```
-
-
-
 ## namespaces\.\<name>\.scripts\.\*\.await
 
 
@@ -1355,7 +1341,7 @@ null
 
 
 
-Working directory for this namespace’s scripts\. Relative to the testbed workDir if not absolute\.
+Working directory for this namespace\. Relative to the testbed workDir if not absolute\. ` {namespace} ` is replaced with the namespace name\.
 
 
 
@@ -1367,7 +1353,7 @@ null or string
 *Default:*
 
 ```nix
-null
+"{namespace}"
 ```
 
 
@@ -1722,6 +1708,34 @@ null
 
 
 
+## testbedPackages
+
+
+
+Packages prepended to PATH for testbed hooks (preSetup, postSetup, preRun, postRun) and testbed-level scripts\. Defaults to a set of standard tools; extend with ` lib.mkOptionDefault [ yourPkg ] `\.
+
+
+
+*Type:*
+list of package
+
+
+
+*Default:*
+
+```nix
+[
+  <derivation bash-interactive-5.3p9>
+  <derivation coreutils-9.10>
+  <derivation gnused-4.9>
+  <derivation iproute2-6.18.0>
+  <derivation procps-4.0.6>
+  <derivation util-linux-2.41.3>
+]
+```
+
+
+
 ## veths
 
 
@@ -2023,7 +2037,7 @@ null
 
 
 
-Default working directory for all namespace scripts\. Created if absent\. If the path contains ` {} `, it is replaced at runtime with a two-digit zero-padded run index (default ` 00 `), e\.g\. ` "./out/{}" ` with ` sudo nix run . 5 ` uses ` ./out/05 `\. Pass a range to run multiple times: ` sudo nix run . 1-5 `\.
+Working directory for the testbed\. Created if absent\. ` {run} ` is replaced at runtime with a two-digit zero-padded run index (default ` 00 `), e\.g\. with ` nix run . 5 ` uses ` out/05 `\. Pass a range to run multiple times: ` nix run . 1-5 `\.
 
 
 
@@ -2035,7 +2049,7 @@ null or string
 *Default:*
 
 ```nix
-null
+"out/{run}"
 ```
 
 
@@ -2056,7 +2070,7 @@ boolean
 *Default:*
 
 ```nix
-false
+true
 ```
 
 
