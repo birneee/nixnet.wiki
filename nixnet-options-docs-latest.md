@@ -40,6 +40,27 @@ false
 
 
 
+## bind
+
+
+
+List of host paths to bind-mount into the testbed sandbox at ` /bind/<path> `\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+
+
 ## bridges
 
 
@@ -171,6 +192,27 @@ Packages prepended to PATH for all scripts in this namespace\. Takes precedence 
 
 *Type:*
 list of package
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+
+
+## namespaces\.\<name>\.bind
+
+
+
+List of host paths to bind-mount into the sandbox at ` /bind/<path> `\.
+
+
+
+*Type:*
+list of string
 
 
 
@@ -1148,91 +1190,7 @@ false
 
 
 
-## namespaces\.\<name>\.scripts\.\*\.shareEnv
-
-
-
-Inherit environment variables from the testbed\. If the testbed inherits environment variables from the host, host environment becomes available\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## namespaces\.\<name>\.scripts\.\*\.shareMount
-
-
-
-Share the filesystem with the testbed\. If the testbed shares the host filesystem, host files become accessible\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## namespaces\.\<name>\.scripts\.\*\.sharePath
-
-
-
-Inherit PATH from the testbed\. If the testbed inherits PATH from the host, host tools become available\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## namespaces\.\<name>\.scripts\.\*\.sharePid
-
-
-
-Share the PID namespace with the testbed\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## namespaces\.\<name>\.scripts\.\*\.shareWayland
+## namespaces\.\<name>\.shareWayland
 
 
 
@@ -1502,90 +1460,6 @@ string
 
 
 Run this script in the foreground without output redirection\. Runs after all background scripts are started\. Use for interactive shells or tools that require a terminal\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## shareEnv
-
-
-
-Inherit all environment variables from the calling environment\. PATH is still controlled separately by sharePath\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## shareMount
-
-
-
-Bind the host filesystem into the sandbox\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## sharePath
-
-
-
-Prepend the system PATH\. Useful for accessing host tools not managed by Nix\. If the tool is not in the Nix store, shareMount may also be required\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## sharePid
-
-
-
-Share the PID namespace with the host\.
 
 
 
