@@ -40,27 +40,6 @@ false
 
 
 
-## bind
-
-
-
-List of host paths to bind-mount into the testbed sandbox at ` /bind/<path> `\.
-
-
-
-*Type:*
-list of string
-
-
-
-*Default:*
-
-```nix
-[ ]
-```
-
-
-
 ## bridges
 
 
@@ -192,27 +171,6 @@ Packages prepended to PATH for all scripts in this namespace\. Takes precedence 
 
 *Type:*
 list of package
-
-
-
-*Default:*
-
-```nix
-[ ]
-```
-
-
-
-## namespaces\.\<name>\.bind
-
-
-
-List of host paths to bind-mount into the sandbox at ` /bind/<path> `\.
-
-
-
-*Type:*
-list of string
 
 
 
@@ -1169,6 +1127,18 @@ string
 
 
 
+*Example:*
+
+```nix
+'''
+  ${pkgs.curl}/bin/curl https://example.com
+  cat ${nixnet.hostBind "/etc/os-release"}
+'''
+
+```
+
+
+
 ## namespaces\.\<name>\.scripts\.\*\.foreground
 
 
@@ -1452,6 +1422,18 @@ Script to run in the testbed context (no network namespace)\. May be multi-line\
 
 *Type:*
 string
+
+
+
+*Example:*
+
+```nix
+'''
+  ${pkgs.curl}/bin/curl https://example.com
+  cat ${nixnet.hostBind "/etc/os-release"}
+'''
+
+```
 
 
 
