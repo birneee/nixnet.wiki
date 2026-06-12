@@ -130,11 +130,11 @@ list of package
 ```nix
 [
   <derivation bash-interactive-5.3p9>
-  <derivation coreutils-9.10>
+  <derivation coreutils-9.11>
   <derivation gnused-4.9>
-  <derivation iproute2-6.18.0>
+  <derivation iproute2-7.0.0>
   <derivation procps-4.0.6>
-  <derivation util-linux-2.41.3>
+  <derivation util-linux-2.42>
 ]
 ```
 
@@ -1160,6 +1160,27 @@ false
 
 
 
+## namespaces\.\<name>\.sharePipeWire
+
+
+
+Bind the PipeWire and PulseAudio-compat sockets into the sandbox, enabling audio output\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
 ## namespaces\.\<name>\.shareWayland
 
 
@@ -1237,7 +1258,7 @@ null
 ```
 
 *Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/config/sysctl\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/config/sysctl.nix)
+ - [/nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source/nixos/modules/config/sysctl\.nix](file:///nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source/nixos/modules/config/sysctl.nix)
 
 
 
@@ -1261,7 +1282,7 @@ null
 ```
 
 *Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/config/sysctl\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/config/sysctl.nix)
+ - [/nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source/nixos/modules/config/sysctl\.nix](file:///nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source/nixos/modules/config/sysctl.nix)
 
 
 
@@ -1458,6 +1479,27 @@ false
 
 
 
+## sharePipeWire
+
+
+
+Bind the PipeWire and PulseAudio-compat sockets into the sandbox, enabling audio output\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
 ## shareWayland
 
 
@@ -1536,7 +1578,7 @@ null
 ```
 
 *Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/config/sysctl\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/config/sysctl.nix)
+ - [/nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source/nixos/modules/config/sysctl\.nix](file:///nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source/nixos/modules/config/sysctl.nix)
 
 
 
@@ -1560,7 +1602,7 @@ null
 ```
 
 *Declared by:*
- - [/nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/config/sysctl\.nix](file:///nix/store/zkrz054gvl1dcxkw25d8lgx8l10px665-source/nixos/modules/config/sysctl.nix)
+ - [/nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source/nixos/modules/config/sysctl\.nix](file:///nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source/nixos/modules/config/sysctl.nix)
 
 
 
@@ -1582,11 +1624,11 @@ list of package
 ```nix
 [
   <derivation bash-interactive-5.3p9>
-  <derivation coreutils-9.10>
+  <derivation coreutils-9.11>
   <derivation gnused-4.9>
-  <derivation iproute2-6.18.0>
+  <derivation iproute2-7.0.0>
   <derivation procps-4.0.6>
-  <derivation util-linux-2.41.3>
+  <derivation util-linux-2.42>
 ]
 ```
 
