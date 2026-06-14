@@ -44,7 +44,7 @@ false
 
 
 
-Bridges to create\. Each bridge gets its own network namespace of the same name\.
+Bridges to create\. Each bridge gets its own node of the same name\.
 
 
 
@@ -107,16 +107,16 @@ string
 *Default:*
 
 ```nix
-"network-testbed"
+"testbed"
 ```
 
 
 
-## namespacePackages
+## nodePackages
 
 
 
-Packages prepended to PATH for all namespaces\. Lower priority than namespace-level packages\. Defaults to a set of standard tools; extend with ` lib.mkOptionDefault [ yourPkg ] `\.
+Packages prepended to PATH for all nodes\. Lower priority than node-level packages\. Defaults to a set of standard tools; extend with ` lib.mkOptionDefault [ yourPkg ] `\.
 
 
 
@@ -140,11 +140,11 @@ list of package
 
 
 
-## namespaces
+## nodes
 
 
 
-Network namespaces to create\.
+Network nodes (namespaces) to create\.
 
 
 
@@ -161,11 +161,11 @@ attribute set of (submodule)
 
 
 
-## namespaces\.\<name>\.packages
+## nodes\.\<name>\.packages
 
 
 
-Packages prepended to PATH for all scripts in this namespace\. Takes precedence over namespacePackages\.
+Packages prepended to PATH for all scripts in this node namespace\. Takes precedence over nodePackages\.
 
 
 
@@ -182,7 +182,7 @@ list of package
 
 
 
-## namespaces\.\<name>\.networking
+## nodes\.\<name>\.networking
 
 
 
@@ -203,7 +203,7 @@ submodule
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway
+## nodes\.\<name>\.networking\.defaultGateway
 
 
 
@@ -225,7 +225,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway\.address
+## nodes\.\<name>\.networking\.defaultGateway\.address
 
 
 
@@ -238,7 +238,7 @@ string
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway\.interface
+## nodes\.\<name>\.networking\.defaultGateway\.interface
 
 
 
@@ -267,7 +267,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway\.metric
+## nodes\.\<name>\.networking\.defaultGateway\.metric
 
 
 
@@ -296,7 +296,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway\.source
+## nodes\.\<name>\.networking\.defaultGateway\.source
 
 
 
@@ -317,7 +317,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway6
+## nodes\.\<name>\.networking\.defaultGateway6
 
 
 
@@ -339,7 +339,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway6\.address
+## nodes\.\<name>\.networking\.defaultGateway6\.address
 
 
 
@@ -352,7 +352,7 @@ string
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway6\.interface
+## nodes\.\<name>\.networking\.defaultGateway6\.interface
 
 
 
@@ -381,7 +381,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway6\.metric
+## nodes\.\<name>\.networking\.defaultGateway6\.metric
 
 
 
@@ -410,7 +410,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.defaultGateway6\.source
+## nodes\.\<name>\.networking\.defaultGateway6\.source
 
 
 
@@ -431,7 +431,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces
+## nodes\.\<name>\.networking\.interfaces
 
 
 
@@ -456,7 +456,7 @@ attribute set of (submodule)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.arp
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.arp
 
 
 
@@ -477,7 +477,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.arpPrefill
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.arpPrefill
 
 
 
@@ -498,7 +498,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses
 
 
 
@@ -519,7 +519,7 @@ list of (submodule)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses\.\*\.address
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses\.\*\.address
 
 
 
@@ -533,7 +533,7 @@ string
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses\.\*\.prefixLength
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses\.\*\.prefixLength
 
 
 
@@ -547,7 +547,7 @@ integer between 0 and 32 (both inclusive)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes
 
 
 
@@ -578,7 +578,7 @@ list of (submodule)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.address
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.address
 
 
 
@@ -591,7 +591,7 @@ string
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.options
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.options
 
 
 
@@ -629,7 +629,7 @@ attribute set of string
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.prefixLength
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.prefixLength
 
 
 
@@ -643,7 +643,7 @@ integer between 0 and 32 (both inclusive)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.type
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.type
 
 
 
@@ -670,7 +670,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.via
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.routes\.\*\.via
 
 
 
@@ -691,7 +691,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.addresses
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.addresses
 
 
 
@@ -712,7 +712,7 @@ list of (submodule)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.addresses\.\*\.address
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.addresses\.\*\.address
 
 
 
@@ -726,7 +726,7 @@ string
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.addresses\.\*\.prefixLength
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.addresses\.\*\.prefixLength
 
 
 
@@ -740,7 +740,7 @@ integer between 0 and 128 (both inclusive)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes
 
 
 
@@ -761,7 +761,7 @@ list of (submodule)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.address
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.address
 
 
 
@@ -774,7 +774,7 @@ string
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.options
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.options
 
 
 
@@ -812,7 +812,7 @@ attribute set of string
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.prefixLength
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.prefixLength
 
 
 
@@ -826,7 +826,7 @@ integer between 0 and 128 (both inclusive)
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.type
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.type
 
 
 
@@ -853,7 +853,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.via
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.via
 
 
 
@@ -874,7 +874,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.mtu
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.mtu
 
 
 
@@ -904,7 +904,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.netem
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem
 
 
 
@@ -925,7 +925,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.netem\.autoLimit
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.autoLimit
 
 
 
@@ -946,7 +946,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.netem\.delayMs
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.delayMs
 
 
 
@@ -967,7 +967,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.netem\.limit
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.limit
 
 
 
@@ -988,7 +988,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.netem\.lossPercent
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.lossPercent
 
 
 
@@ -1009,7 +1009,7 @@ null
 
 
 
-## namespaces\.\<name>\.networking\.interfaces\.\<name>\.netem\.rateMbit
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.rateMbit
 
 
 
@@ -1030,32 +1030,11 @@ null
 
 
 
-## namespaces\.\<name>\.postSetup
+## nodes\.\<name>\.postSetup
 
 
 
-Shell code to run inside this namespace before testbed postSetup\. Runs as root\.
-
-
-
-*Type:*
-string
-
-
-
-*Default:*
-
-```nix
-""
-```
-
-
-
-## namespaces\.\<name>\.preSetup
-
-
-
-Shell code to run inside this namespace after namespace is created\. Runs after testbed preSetup\. Runs as root\.
+Shell code to run inside this node namespace before testbed postSetup\.
 
 
 
@@ -1072,53 +1051,11 @@ string
 
 
 
-## namespaces\.\<name>\.scripts
+## nodes\.\<name>\.preSetup
 
 
 
-Scripts to run in this namespace\. Background scripts are launched in parallel; foreground scripts run sequentially after all background scripts are started\.
-
-
-
-*Type:*
-list of (submodule)
-
-
-
-*Default:*
-
-```nix
-[ ]
-```
-
-
-
-## namespaces\.\<name>\.scripts\.\*\.await
-
-
-
-Wait for this script to finish before stopping the testbed\. Only applies to background scripts\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## namespaces\.\<name>\.scripts\.\*\.exec
-
-
-
-Script to run in this namespace\. May be multi-line\.
+Shell code to run inside this node namespace after it is created\. Runs after testbed preSetup\.
 
 
 
@@ -1127,40 +1064,36 @@ string
 
 
 
-*Example:*
+*Default:*
 
 ```nix
-'''
-  ${pkgs.curl}/bin/curl https://example.com
-  cat ${nixnet.hostBind "/etc/os-release"}
-'''
-
+""
 ```
 
 
 
-## namespaces\.\<name>\.scripts\.\*\.foreground
+## nodes\.\<name>\.scripts
 
 
 
-Run this script in the foreground without output redirection\. Runs after all background scripts are started\. Use for interactive shells or tools that require a terminal\.
+Scripts to run in this node\. The attribute key is used as the script filename\. Background scripts are launched in parallel; foreground scripts run sequentially after all background scripts are started\.
 
 
 
 *Type:*
-boolean
+(list of anything) or attribute set of (submodule)
 
 
 
 *Default:*
 
 ```nix
-false
+{ }
 ```
 
 
 
-## namespaces\.\<name>\.sharePipeWire
+## nodes\.\<name>\.sharePipeWire
 
 
 
@@ -1181,7 +1114,7 @@ false
 
 
 
-## namespaces\.\<name>\.shareWayland
+## nodes\.\<name>\.shareWayland
 
 
 
@@ -1202,7 +1135,7 @@ false
 
 
 
-## namespaces\.\<name>\.sysctl
+## nodes\.\<name>\.sysctl
 
 
 
@@ -1238,7 +1171,7 @@ open submodule of attribute set of (sysctl option value)
 
 
 
-## namespaces\.\<name>\.sysctl\."net\.core\.rmem_max"
+## nodes\.\<name>\.sysctl\."net\.core\.rmem_max"
 
 
 
@@ -1262,7 +1195,7 @@ null
 
 
 
-## namespaces\.\<name>\.sysctl\."net\.core\.wmem_max"
+## nodes\.\<name>\.sysctl\."net\.core\.wmem_max"
 
 
 
@@ -1286,11 +1219,11 @@ null
 
 
 
-## namespaces\.\<name>\.workDir
+## nodes\.\<name>\.workDir
 
 
 
-Working directory for this namespace\. Relative to the testbed workDir if not absolute\. ` {namespace} ` is replaced with the namespace name\.
+Working directory for this node\. Relative to the testbed workDir if not absolute\. ` {node} ` is replaced with the node name\.
 
 
 
@@ -1302,7 +1235,7 @@ null or string
 *Default:*
 
 ```nix
-"{namespace}"
+"{node}"
 ```
 
 
@@ -1332,7 +1265,7 @@ string
 
 
 
-Shell code to run after the setup phase (after namespaces, links, and routes are configured)\. Runs as root\.
+Shell code to run after the setup phase (after nodes, links, and routes are configured)\. Runs as root\.
 
 
 
@@ -1374,7 +1307,7 @@ string
 
 
 
-Shell code to run before the setup phase (before namespaces and links are created)\. Runs as root\.
+Shell code to run before the setup phase (before nodes and links are created)\. Runs as root\.
 
 
 
@@ -1395,86 +1328,19 @@ string
 
 
 
-Scripts to run in the testbed context (outside any network namespace)\. Background scripts are launched in parallel with namespace scripts; foreground scripts run sequentially after all background scripts are started\.
+Scripts to run in the testbed context (outside any node)\. Background scripts are launched in parallel with node scripts; foreground scripts run sequentially after all background scripts are started\. The attribute key is used as the script filename\.
 
 
 
 *Type:*
-list of (submodule)
+(list of anything) or attribute set of (submodule)
 
 
 
 *Default:*
 
 ```nix
-[ ]
-```
-
-
-
-## scripts\.\*\.await
-
-
-
-Wait for this script to finish before stopping the testbed\. Only applies to background scripts\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-## scripts\.\*\.exec
-
-
-
-Script to run in the testbed context (no network namespace)\. May be multi-line\.
-
-
-
-*Type:*
-string
-
-
-
-*Example:*
-
-```nix
-'''
-  ${pkgs.curl}/bin/curl https://example.com
-  cat ${nixnet.hostBind "/etc/os-release"}
-'''
-
-```
-
-
-
-## scripts\.\*\.foreground
-
-
-
-Run this script in the foreground without output redirection\. Runs after all background scripts are started\. Use for interactive shells or tools that require a terminal\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
+{ }
 ```
 
 
@@ -1532,7 +1398,7 @@ parameters names must be enclosed in quotes
 ` vm.swappiness `)\.  The value of each
 parameter may be a string, integer, boolean, or null
 (signifying the option will not appear at all)\.
-Can be overridden per namespace\.
+Can be overridden per node\.
 
 
 
@@ -1638,295 +1504,19 @@ list of package
 
 
 
-veth pairs to create between namespaces\.
+veth pairs to create between nodes\. The attribute key is used as the default interface name\.
 
 
 
 *Type:*
-list of (submodule)
+(list of anything) or attribute set of (submodule)
 
 
 
 *Default:*
 
 ```nix
-[ ]
-```
-
-
-
-## veths\.\*\.a
-
-
-
-First endpoint of this veth pair\.
-
-
-
-*Type:*
-submodule
-
-
-
-## veths\.\*\.a\.iface
-
-
-
-Interface name within the namespace\.
-
-
-
-*Type:*
-string
-
-
-
-## veths\.\*\.a\.ns
-
-
-
-Namespace or bridge for this endpoint\.
-
-
-
-*Type:*
-string
-
-
-
-## veths\.\*\.arp
-
-
-
-Enable ARP for both endpoints of this veth pair\. Overrides top-level arp\.
-
-
-
-*Type:*
-null or boolean
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## veths\.\*\.arpPrefill
-
-
-
-Prefill ARP table for both endpoints of this veth pair\. Overrides top-level arpPrefill\.
-
-
-
-*Type:*
-null or boolean
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## veths\.\*\.b
-
-
-
-Second endpoint of this veth pair\.
-
-
-
-*Type:*
-submodule
-
-
-
-## veths\.\*\.b\.iface
-
-
-
-Interface name within the namespace\.
-
-
-
-*Type:*
-string
-
-
-
-## veths\.\*\.b\.ns
-
-
-
-Namespace or bridge for this endpoint\.
-
-
-
-*Type:*
-string
-
-
-
-## veths\.\*\.mtu
-
-
-
-MTU size for packets leaving the interface\. Leave empty to use the default\.
-Same type as NixOS networking\.interfaces\.\<name>\.mtu\. Overrides top-level mtu\.
-
-
-
-*Type:*
-null or signed integer
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-*Example:*
-
-```nix
-9000
-```
-
-
-
-## veths\.\*\.netem
-
-
-
-netem traffic shaping parameters applied to both endpoints\. Individual fields can be overridden per interface via networking\.interfaces\.
-
-
-
-*Type:*
-null or (submodule)
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## veths\.\*\.netem\.autoLimit
-
-
-
-Compute queue limit from bandwidth-delay product\. Requires delayMs and rateMbit\. Defaults to false if not set on link or interface level\.
-
-
-
-*Type:*
-null or boolean
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## veths\.\*\.netem\.delayMs
-
-
-
-One-way delay in milliseconds\.
-
-
-
-*Type:*
-null or signed integer
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## veths\.\*\.netem\.limit
-
-
-
-Queue size in packets\. Takes precedence over autoLimit\.
-
-
-
-*Type:*
-null or signed integer
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## veths\.\*\.netem\.lossPercent
-
-
-
-Packet loss percentage between 0 and 100 (e\.g\. 1 for 1%)\.
-
-
-
-*Type:*
-null or signed integer or floating point number
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## veths\.\*\.netem\.rateMbit
-
-
-
-Rate limit in Mbit/s\.
-
-
-
-*Type:*
-null or signed integer
-
-
-
-*Default:*
-
-```nix
-null
+{ }
 ```
 
 
