@@ -129,12 +129,11 @@ list of package
 
 ```nix
 [
-  <derivation bash-interactive-5.3p9>
+  <derivation busybox-mini>
+  <derivation bash-5.3p9>
   <derivation coreutils-9.11>
-  <derivation gnused-4.9>
   <derivation iproute2-7.0.0>
-  <derivation procps-4.0.6>
-  <derivation util-linux-2.42>
+  <derivation util-linux-minimal-2.42>
 ]
 ```
 
@@ -1489,12 +1488,11 @@ list of package
 
 ```nix
 [
-  <derivation bash-interactive-5.3p9>
+  <derivation busybox-mini>
+  <derivation bash-5.3p9>
   <derivation coreutils-9.11>
-  <derivation gnused-4.9>
   <derivation iproute2-7.0.0>
-  <derivation procps-4.0.6>
-  <derivation util-linux-2.42>
+  <derivation util-linux-minimal-2.42>
 ]
 ```
 
