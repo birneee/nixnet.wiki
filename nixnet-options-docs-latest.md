@@ -61,6 +61,27 @@ list of string
 
 
 
+## deterministicMacAddress
+
+
+
+Global default deterministicMacAddress setting for all interfaces\. When enabled, MAC addresses are computed during nix evaluation (from node and interface name) instead of being assigned randomly by the kernel at runtime, so arpPrefill can embed them directly instead of reading them back at runtime\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
 ## mtu
 
 
@@ -497,6 +518,27 @@ null
 
 
 
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.deterministicMacAddress
+
+
+
+Compute this interface’s MAC address deterministically during nix evaluation instead of leaving it to the kernel at runtime\. Overrides veth-level and top-level deterministicMacAddress\. Ignored if macAddress is set explicitly\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
 ## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv4\.addresses
 
 
@@ -873,6 +915,36 @@ null
 
 
 
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.macAddress
+
+
+
+MAC address of the interface\. Leave empty to use the default\.
+Same type as NixOS networking\.interfaces\.\<name>\.macAddress\. Known at nix-eval time, so arpPrefill uses it directly instead of reading it back at runtime\. Takes precedence over deterministicMacAddress\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+*Example:*
+
+```nix
+"00:11:22:33:44:55"
+```
+
+
+
 ## nodes\.\<name>\.networking\.interfaces\.\<name>\.mtu
 
 
@@ -1088,6 +1160,73 @@ Scripts to run in this node\. The attribute key is used as the script filename\.
 
 ```nix
 { }
+```
+
+
+
+## nodes\.\<name>\.scripts\.\<name>\.await
+
+
+
+Wait for this script to finish before stopping the testbed\. Only applies to background scripts\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+## nodes\.\<name>\.scripts\.\<name>\.exec
+
+
+
+Script to run in this node\. May be multi-line\.
+
+
+
+*Type:*
+string
+
+
+
+*Example:*
+
+```nix
+'''
+  ${pkgs.curl}/bin/curl https://example.com
+  cat ${nixnet.hostBind "/etc/os-release"}
+'''
+
+```
+
+
+
+## nodes\.\<name>\.scripts\.\<name>\.foreground
+
+
+
+Run this script in the foreground without output redirection\. Runs after all background scripts are started\. Use for interactive shells or tools that require a terminal\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
 ```
 
 
@@ -1344,6 +1483,73 @@ Scripts to run in the testbed context (outside any node)\. Background scripts ar
 
 
 
+## scripts\.\<name>\.await
+
+
+
+Wait for this script to finish before stopping the testbed\. Only applies to background scripts\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+## scripts\.\<name>\.exec
+
+
+
+Script to run in the testbed context (outside any node)\. May be multi-line\.
+
+
+
+*Type:*
+string
+
+
+
+*Example:*
+
+```nix
+'''
+  ${pkgs.curl}/bin/curl https://example.com
+  cat ${nixnet.hostBind "/etc/os-release"}
+'''
+
+```
+
+
+
+## scripts\.\<name>\.foreground
+
+
+
+Run this script in the foreground without output redirection\. Runs after all background scripts are started\. Use for interactive shells or tools that require a terminal\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
 ## sharePipeWire
 
 
@@ -1515,6 +1721,303 @@ veth pairs to create between nodes\. The attribute key is used as the default in
 
 ```nix
 { }
+```
+
+
+
+## veths\.\<name>\.a
+
+
+
+First endpoint of this veth pair\.
+
+
+
+*Type:*
+submodule
+
+
+
+## veths\.\<name>\.a\.iface
+
+
+
+Interface name within the node\.
+
+
+
+*Type:*
+string
+
+
+
+## veths\.\<name>\.a\.node
+
+
+
+Node or bridge for this endpoint\.
+
+
+
+*Type:*
+string
+
+
+
+## veths\.\<name>\.arp
+
+
+
+Enable ARP for both endpoints of this veth pair\. Overrides top-level arp\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.arpPrefill
+
+
+
+Prefill ARP table for both endpoints of this veth pair\. Overrides top-level arpPrefill\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.b
+
+
+
+Second endpoint of this veth pair\.
+
+
+
+*Type:*
+submodule
+
+
+
+## veths\.\<name>\.b\.iface
+
+
+
+Interface name within the node\.
+
+
+
+*Type:*
+string
+
+
+
+## veths\.\<name>\.b\.node
+
+
+
+Node or bridge for this endpoint\.
+
+
+
+*Type:*
+string
+
+
+
+## veths\.\<name>\.deterministicMacAddress
+
+
+
+Compute both endpoints’ MAC addresses deterministically during nix evaluation instead of leaving it to the kernel at runtime\. Overrides top-level deterministicMacAddress\. Ignored for an endpoint whose interface sets macAddress explicitly\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.mtu
+
+
+
+MTU size for packets leaving the interface\. Leave empty to use the default\.
+Same type as NixOS networking\.interfaces\.\<name>\.mtu\. Overrides top-level mtu\.
+
+
+
+*Type:*
+null or signed integer
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+*Example:*
+
+```nix
+9000
+```
+
+
+
+## veths\.\<name>\.netem
+
+
+
+netem traffic shaping parameters applied to both endpoints\. Individual fields can be overridden per interface via networking\.interfaces\.
+
+
+
+*Type:*
+null or (submodule)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.autoLimit
+
+
+
+Compute queue limit from bandwidth-delay product\. Requires delayMs and rateMbit\. Defaults to false if not set on link or interface level\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.delayMs
+
+
+
+One-way delay in milliseconds\.
+
+
+
+*Type:*
+null or signed integer
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.limit
+
+
+
+Queue size in packets\. Takes precedence over autoLimit\.
+
+
+
+*Type:*
+null or signed integer
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.lossPercent
+
+
+
+Packet loss percentage between 0 and 100 (e\.g\. 1 for 1%)\.
+
+
+
+*Type:*
+null or signed integer or floating point number
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.rateMbit
+
+
+
+Rate limit in Mbit/s\.
+
+
+
+*Type:*
+null or signed integer
+
+
+
+*Default:*
+
+```nix
+null
 ```
 
 
