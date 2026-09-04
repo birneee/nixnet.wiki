@@ -82,6 +82,699 @@ false
 
 
 
+## ethtool
+
+
+
+Global default ` ethtool ` settings (see ethtool(8)) for all interfaces\. Each field is overridden per-field by veth-level and then interface-level ethtool settings\. extraArgs is interface-level only\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+## ethtool\.autoNegotiationFlowControl
+
+
+
+Specifies whether pause autonegotiation should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.genericReceiveOffload
+
+
+
+Specifies whether generic receive offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.genericSegmentationOffload
+
+
+
+Specifies whether generic segmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.largeReceiveOffload
+
+
+
+Specifies whether large receive offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.nTupleFilter
+
+
+
+Specifies whether Rx ntuple filters and actions should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.receiveChecksumOffload
+
+
+
+Specifies whether RX checksumming should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.receiveHashingOffload
+
+
+
+Specifies whether receive hashing offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.receiveVLANCTAGHardwareAcceleration
+
+
+
+Specifies whether RX VLAN acceleration should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.rxBufferSize
+
+
+
+Changes the number of ring entries for the Rx ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.rxCoalesceUsec
+
+
+
+How long to wait, in microseconds, after an RX packet before triggering an interrupt (` ethtool -C <iface> rx-usecs <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.rxFlowControl
+
+
+
+Specifies whether RX pause should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.rxJumboBufferSize
+
+
+
+Changes the number of ring entries for the Rx Jumbo ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.rxMaxCoalescedFrames
+
+
+
+Number of RX frames to wait for before triggering an interrupt (` ethtool -C <iface> rx-frames <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.rxMiniBufferSize
+
+
+
+Changes the number of ring entries for the Rx Mini ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.scatterGather
+
+
+
+Specifies whether scatter-gather should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.tcpSegmentationOffload
+
+
+
+Specifies whether TCP segmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.transmitChecksumOffload
+
+
+
+Specifies whether TX checksumming should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.transmitVLANCTAGHardwareAcceleration
+
+
+
+Specifies whether TX VLAN acceleration should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.txBufferSize
+
+
+
+Changes the number of ring entries for the Tx ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.txCoalesceUsec
+
+
+
+How long to wait, in microseconds, after a TX packet before triggering an interrupt (` ethtool -C <iface> tx-usecs <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.txFlowControl
+
+
+
+Specifies whether TX pause should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.txMaxCoalescedFrames
+
+
+
+Number of TX frames to wait for before triggering an interrupt (` ethtool -C <iface> tx-frames <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.udpFragmentationOffload
+
+
+
+Specifies whether UDP fragmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.useAdaptiveRxCoalesce
+
+
+
+Whether the NIC should dynamically tune its RX interrupt coalescing based on traffic patterns (` ethtool -C <iface> adaptive-rx on|off `)\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## ethtool\.useAdaptiveTxCoalesce
+
+
+
+Whether the NIC should dynamically tune its TX interrupt coalescing based on traffic patterns (` ethtool -C <iface> adaptive-tx on|off `)\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## link
+
+
+
+Global default ` ip link set ` flags (see ip-link(8)) for all interfaces\. Each field is overridden per-field by veth-level and then interface-level link settings\. extraArgs is interface-level only\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+## link\.alias
+
+
+
+Interface alias/label (` ip link set dev <iface> alias <name> `)\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## link\.allMulticast
+
+
+
+Set/unset IFF_ALLMULTI: receive all multicast frames on the link, not just those it has joined a group for\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## link\.multicast
+
+
+
+Set/unset IFF_MULTICAST (whether the interface is deemed multicast-capable)\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## link\.promiscuous
+
+
+
+Set/unset IFF_PROMISC (promiscuous mode): receive all frames on the link, not just those addressed to this interface\. Needed by anything reading frames via a raw socket that aren’t addressed to its own MAC, e\.g\. a userspace L2 relay\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## link\.trailers
+
+
+
+Set/unset trailer encapsulation\. Only meaningful for a handful of legacy link types (e\.g\. some ARPHRD_ETHER drivers); a no-op for veths\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## link\.transmitQueueLength
+
+
+
+Transmit queue length (` ip link set dev <iface> txqueuelen <n> `)\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
 ## mtu
 
 
@@ -116,7 +809,7 @@ null
 
 
 
-Name of the output binary\.
+Name of the experiment, used as the derivation’s package name (e\.g\. its Nix store path prefix) and as a filename prefix for generated node/testbed script files\. The public entry point users run is always $out/bin/0-clear regardless of this value\.
 
 
 
@@ -198,6 +891,44 @@ list of package
 
 ```nix
 [ ]
+```
+
+
+
+## nodes\.\<name>\.layer2Transparent
+
+
+
+Do not terminate a broadcast domain at this node: the veths on all of
+its interfaces are treated as one domain that continues through it,
+exactly as ` bridges ` does\. Effects:
+
+ - arpPrefill resolves the true remote endpoints reachable through this
+   node, and embeds their real MAC addresses, instead of stopping at
+   this node’s own interface MACs
+ - this node’s own interfaces are not addressable members of that
+   domain and get no arpPrefill entries
+ - unlike ` bridges `, no kernel bridge device is created and no
+   interface is attached via ` master `; nixnet sets up no forwarding at
+   all
+
+Set it on a node that passes Ethernet frames between all of its
+interfaces itself, outside the kernel — e\.g\. a userspace raw-socket
+relay like PhantomLink\. It only describes what the node already does,
+so do not set it on a node that forwards between just some of its
+interfaces, or that rewrites MAC addresses in transit\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
 ```
 
 
@@ -523,6 +1254,578 @@ null
 
 
 Compute this interface’s MAC address deterministically during nix evaluation instead of leaving it to the kernel at runtime\. Overrides veth-level and top-level deterministicMacAddress\. Ignored if macAddress is set explicitly\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool
+
+
+
+Direct mappings of ` ethtool ` settings (see ethtool(8)) for this interface\. Each field overrides veth-level and top-level ethtool settings individually\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.autoNegotiationFlowControl
+
+
+
+Specifies whether pause autonegotiation should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.extraArgs
+
+
+
+Extra arguments run as a plain ` ethtool <iface> ... ` invocation
+(ethtool’s default “change settings” mode, e\.g\.
+` [ "speed" "1000" "duplex" "full" "autoneg" "off" ] `), for
+ethtool(8) settings not otherwise modeled\. Interface-level only —
+not available on ` veths.<name>.ethtool ` or the top-level ` ethtool `
+option\.
+
+
+
+*Type:*
+null or (list of string)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.genericReceiveOffload
+
+
+
+Specifies whether generic receive offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.genericSegmentationOffload
+
+
+
+Specifies whether generic segmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.largeReceiveOffload
+
+
+
+Specifies whether large receive offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.nTupleFilter
+
+
+
+Specifies whether Rx ntuple filters and actions should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.receiveChecksumOffload
+
+
+
+Specifies whether RX checksumming should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.receiveHashingOffload
+
+
+
+Specifies whether receive hashing offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.receiveVLANCTAGHardwareAcceleration
+
+
+
+Specifies whether RX VLAN acceleration should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.rxBufferSize
+
+
+
+Changes the number of ring entries for the Rx ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.rxCoalesceUsec
+
+
+
+How long to wait, in microseconds, after an RX packet before triggering an interrupt (` ethtool -C <iface> rx-usecs <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.rxFlowControl
+
+
+
+Specifies whether RX pause should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.rxJumboBufferSize
+
+
+
+Changes the number of ring entries for the Rx Jumbo ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.rxMaxCoalescedFrames
+
+
+
+Number of RX frames to wait for before triggering an interrupt (` ethtool -C <iface> rx-frames <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.rxMiniBufferSize
+
+
+
+Changes the number of ring entries for the Rx Mini ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.scatterGather
+
+
+
+Specifies whether scatter-gather should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.tcpSegmentationOffload
+
+
+
+Specifies whether TCP segmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.transmitChecksumOffload
+
+
+
+Specifies whether TX checksumming should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.transmitVLANCTAGHardwareAcceleration
+
+
+
+Specifies whether TX VLAN acceleration should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.txBufferSize
+
+
+
+Changes the number of ring entries for the Tx ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.txCoalesceUsec
+
+
+
+How long to wait, in microseconds, after a TX packet before triggering an interrupt (` ethtool -C <iface> tx-usecs <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.txFlowControl
+
+
+
+Specifies whether TX pause should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.txMaxCoalescedFrames
+
+
+
+Number of TX frames to wait for before triggering an interrupt (` ethtool -C <iface> tx-frames <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.udpFragmentationOffload
+
+
+
+Specifies whether UDP fragmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.useAdaptiveRxCoalesce
+
+
+
+Whether the NIC should dynamically tune its RX interrupt coalescing based on traffic patterns (` ethtool -C <iface> adaptive-rx on|off `)\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.ethtool\.useAdaptiveTxCoalesce
+
+
+
+Whether the NIC should dynamically tune its TX interrupt coalescing based on traffic patterns (` ethtool -C <iface> adaptive-tx on|off `)\.
 
 
 
@@ -869,8 +2172,6 @@ integer between 0 and 128 (both inclusive)
 
 ## nodes\.\<name>\.networking\.interfaces\.\<name>\.ipv6\.routes\.\*\.type
 
-
-
 Type of the route\.  See the ` Route types ` section
 in the ` ip-route(8) ` manual page for the details\.
 
@@ -904,6 +2205,178 @@ IPv6 address of the next hop\.
 
 *Type:*
 null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.link
+
+
+
+Direct mappings of ` ip link set ` flags (see ip-link(8)) for this interface\. Each field overrides veth-level and top-level link settings individually\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.link\.alias
+
+
+
+Interface alias/label (` ip link set dev <iface> alias <name> `)\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.link\.allMulticast
+
+
+
+Set/unset IFF_ALLMULTI: receive all multicast frames on the link, not just those it has joined a group for\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.link\.extraArgs
+
+
+
+Extra arguments appended verbatim to this interface’s
+` ip link set dev <iface> ... ` invocation, e\.g\.
+` [ "group" "100" ] ` or ` [ "gso_max_size" "65536" ] `\. Escape hatch for
+ip-link(8) settings not otherwise modeled\. Interface-level only —
+not available on ` veths.<name>.link ` or the top-level ` link ` option\.
+
+
+
+*Type:*
+null or (list of string)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.link\.multicast
+
+
+
+Set/unset IFF_MULTICAST (whether the interface is deemed multicast-capable)\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.link\.promiscuous
+
+
+
+Set/unset IFF_PROMISC (promiscuous mode): receive all frames on the link, not just those addressed to this interface\. Needed by anything reading frames via a raw socket that aren’t addressed to its own MAC, e\.g\. a userspace L2 relay\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.link\.trailers
+
+
+
+Set/unset trailer encapsulation\. Only meaningful for a handful of legacy link types (e\.g\. some ARPHRD_ETHER drivers); a no-op for veths\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.link\.transmitQueueLength
+
+
+
+Transmit queue length (` ip link set dev <iface> txqueuelen <n> `)\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
 
 
 
@@ -1699,6 +3172,7 @@ list of package
   <derivation coreutils-9.11>
   <derivation iproute2-7.0.0>
   <derivation util-linux-minimal-2.42>
+  <derivation ethtool-7.0>
 ]
 ```
 
@@ -1855,6 +3329,699 @@ Compute both endpoints’ MAC addresses deterministically during nix evaluation 
 
 *Type:*
 null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool
+
+
+
+Direct mappings of ` ethtool ` settings (see ethtool(8)) for both endpoints of this veth pair\. Each field overrides top-level ethtool settings individually; overridden per-field by the interface-level ethtool option\. extraArgs is interface-level only\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+## veths\.\<name>\.ethtool\.autoNegotiationFlowControl
+
+
+
+Specifies whether pause autonegotiation should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.genericReceiveOffload
+
+
+
+Specifies whether generic receive offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.genericSegmentationOffload
+
+
+
+Specifies whether generic segmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.largeReceiveOffload
+
+
+
+Specifies whether large receive offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.nTupleFilter
+
+
+
+Specifies whether Rx ntuple filters and actions should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.receiveChecksumOffload
+
+
+
+Specifies whether RX checksumming should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.receiveHashingOffload
+
+
+
+Specifies whether receive hashing offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.receiveVLANCTAGHardwareAcceleration
+
+
+
+Specifies whether RX VLAN acceleration should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.rxBufferSize
+
+
+
+Changes the number of ring entries for the Rx ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.rxCoalesceUsec
+
+
+
+How long to wait, in microseconds, after an RX packet before triggering an interrupt (` ethtool -C <iface> rx-usecs <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.rxFlowControl
+
+
+
+Specifies whether RX pause should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.rxJumboBufferSize
+
+
+
+Changes the number of ring entries for the Rx Jumbo ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.rxMaxCoalescedFrames
+
+
+
+Number of RX frames to wait for before triggering an interrupt (` ethtool -C <iface> rx-frames <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.rxMiniBufferSize
+
+
+
+Changes the number of ring entries for the Rx Mini ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.scatterGather
+
+
+
+Specifies whether scatter-gather should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.tcpSegmentationOffload
+
+
+
+Specifies whether TCP segmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.transmitChecksumOffload
+
+
+
+Specifies whether TX checksumming should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.transmitVLANCTAGHardwareAcceleration
+
+
+
+Specifies whether TX VLAN acceleration should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.txBufferSize
+
+
+
+Changes the number of ring entries for the Tx ring\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.txCoalesceUsec
+
+
+
+How long to wait, in microseconds, after a TX packet before triggering an interrupt (` ethtool -C <iface> tx-usecs <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.txFlowControl
+
+
+
+Specifies whether TX pause should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.txMaxCoalescedFrames
+
+
+
+Number of TX frames to wait for before triggering an interrupt (` ethtool -C <iface> tx-frames <n> `)\. Trades latency for fewer interrupts\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.udpFragmentationOffload
+
+
+
+Specifies whether UDP fragmentation offload should be enabled\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.useAdaptiveRxCoalesce
+
+
+
+Whether the NIC should dynamically tune its RX interrupt coalescing based on traffic patterns (` ethtool -C <iface> adaptive-rx on|off `)\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.ethtool\.useAdaptiveTxCoalesce
+
+
+
+Whether the NIC should dynamically tune its TX interrupt coalescing based on traffic patterns (` ethtool -C <iface> adaptive-tx on|off `)\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.link
+
+
+
+Direct mappings of ` ip link set ` flags (see ip-link(8)) for both endpoints of this veth pair\. Each field overrides top-level link settings individually; overridden per-field by the interface-level link option\. extraArgs is interface-level only\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+## veths\.\<name>\.link\.alias
+
+
+
+Interface alias/label (` ip link set dev <iface> alias <name> `)\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.link\.allMulticast
+
+
+
+Set/unset IFF_ALLMULTI: receive all multicast frames on the link, not just those it has joined a group for\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.link\.multicast
+
+
+
+Set/unset IFF_MULTICAST (whether the interface is deemed multicast-capable)\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.link\.promiscuous
+
+
+
+Set/unset IFF_PROMISC (promiscuous mode): receive all frames on the link, not just those addressed to this interface\. Needed by anything reading frames via a raw socket that aren’t addressed to its own MAC, e\.g\. a userspace L2 relay\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.link\.trailers
+
+
+
+Set/unset trailer encapsulation\. Only meaningful for a handful of legacy link types (e\.g\. some ARPHRD_ETHER drivers); a no-op for veths\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.link\.transmitQueueLength
+
+
+
+Transmit queue length (` ip link set dev <iface> txqueuelen <n> `)\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
 
 
 
