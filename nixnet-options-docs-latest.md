@@ -2511,6 +2511,52 @@ null
 
 
 
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.ecn
+
+
+
+Mark packets with Explicit Congestion Notification instead of dropping them (` ecn `)\. tc requires a loss model\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.extraArgs
+
+
+
+Extra arguments appended verbatim to this interface’s
+` tc qdisc add dev <iface> root netem ... ` invocation, e\.g\.
+` [ "delay" "10ms" "2ms" "distribution" "normal" ] ` or ` [ "duplicate" "1%" ] `\.
+Escape hatch for tc-netem(8) parameters not otherwise modeled, which must not
+repeat a modeled one\. Interface-level only, not available on ` veths.<name>.netem `\.
+
+
+
+*Type:*
+null or (list of string)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
 ## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.limit
 
 
@@ -2532,16 +2578,285 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.lossPercent
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss
 
 
 
-Packet loss percentage between 0 and 100 (e\.g\. 1 for 1%)\.
+Packet loss model, exactly one of ` random `, ` state ` or ` gemodel `, mirroring
+` tc qdisc ... netem loss `\. All parameters are percentages between 0 and 100\.
+See tc-netem(8)\.
 
 
 
 *Type:*
-null or signed integer or floating point number
+null or attribute-tagged union with choices: gemodel, random, state
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+*Example:*
+
+```nix
+{ gemodel = { p = 1; r = 10; }; }
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel
+
+
+
+Gilbert-Elliott burst loss model, ` loss gemodel PERCENT [ R [ 1-H [ 1-K ] ] ] `\.
+A good and a bad state, each with its own loss probability\. As with tc, an optional
+parameter requires all before it, unset ones default to r = 100 - p, 1-H = 100 and
+1-K = 0\. With only p set this reduces to random loss of p percent, setting r gives
+the Simple Gilbert model: every packet in the bad state is lost, none in the good state\.
+
+
+
+*Type:*
+submodule
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel\.oneMinusH
+
+
+
+1-H, the loss probability in the bad state\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel\.oneMinusK
+
+
+
+1-K, the loss probability in the good state\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel\.p
+
+
+
+PERCENT (shown as p by ` tc qdisc show `), the per-packet probability of moving
+from the good to the bad state\. Not, as tc-netem(8) puts it, the probability
+of starting in the bad state\.
+
+
+
+*Type:*
+integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel\.r
+
+
+
+R, the per-packet probability of moving from the bad to the good state\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.random
+
+
+
+Independent random loss, ` loss random PERCENT [ CORRELATION ] `\.
+The legacy form ` loss PERCENT ` is the same model\.
+
+
+
+*Type:*
+submodule
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.random\.correlation
+
+
+
+CORRELATION in percent, how much the previous random value biases the next one\.
+Only approximates burst losses, prefer ` state ` or ` gemodel ` for that\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.random\.percent
+
+
+
+PERCENT, the probability in percent that a packet is lost\.
+
+
+
+*Type:*
+integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state
+
+
+
+4-state Markov chain, ` loss state P13 [ P31 [ P32 [ P23 [ P14 ] ] ] ] `\.
+The states are 1 packet received within a gap, 2 packet received within a burst,
+3 packet lost within a burst and 4 isolated packet loss within a gap\.
+pXY is the per-packet probability in percent of moving from state X to state Y\.
+As with tc, an optional parameter requires all before it, unset ones default to
+p31 = 100 - p13, p32 = 0, p23 = 100 and p14 = 0\.
+
+
+
+*Type:*
+submodule
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p13
+
+
+
+P13, from 1 (received in gap) to 3 (lost in burst): a loss burst starts\.
+
+
+
+*Type:*
+integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p14
+
+
+
+P14, from 1 (received in gap) to 4 (isolated loss)\. State 4 always returns to 1\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p23
+
+
+
+P23, from 2 (received in burst) to 3 (lost in burst)\. State 2 has no other exit, so 0 makes it absorbing\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p31
+
+
+
+P31, from 3 (lost in burst) to 1 (received in gap): the burst ends\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p32
+
+
+
+P32, from 3 (lost in burst) to 2 (received in burst)\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
 
 
 
@@ -3951,8 +4266,6 @@ null
 
 ## veths\.\<name>\.link\.multicast
 
-
-
 Set/unset IFF_MULTICAST (whether the interface is deemed multicast-capable)\.
 
 
@@ -4067,7 +4380,7 @@ null
 
 
 
-netem traffic shaping parameters applied to both endpoints\. Individual fields can be overridden per interface via networking\.interfaces\.
+netem traffic shaping parameters applied to both endpoints\. Individual fields can be overridden per interface via networking\.interfaces\. extraArgs is interface-level only\.
 
 
 
@@ -4126,6 +4439,27 @@ null
 
 
 
+## veths\.\<name>\.netem\.ecn
+
+
+
+Mark packets with Explicit Congestion Notification instead of dropping them (` ecn `)\. tc requires a loss model\.
+
+
+
+*Type:*
+null or boolean
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
 ## veths\.\<name>\.netem\.limit
 
 
@@ -4147,16 +4481,285 @@ null
 
 
 
-## veths\.\<name>\.netem\.lossPercent
+## veths\.\<name>\.netem\.loss
 
 
 
-Packet loss percentage between 0 and 100 (e\.g\. 1 for 1%)\.
+Packet loss model, exactly one of ` random `, ` state ` or ` gemodel `, mirroring
+` tc qdisc ... netem loss `\. All parameters are percentages between 0 and 100\.
+See tc-netem(8)\.
 
 
 
 *Type:*
-null or signed integer or floating point number
+null or attribute-tagged union with choices: gemodel, random, state
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+*Example:*
+
+```nix
+{ gemodel = { p = 1; r = 10; }; }
+```
+
+
+
+## veths\.\<name>\.netem\.loss\.gemodel
+
+
+
+Gilbert-Elliott burst loss model, ` loss gemodel PERCENT [ R [ 1-H [ 1-K ] ] ] `\.
+A good and a bad state, each with its own loss probability\. As with tc, an optional
+parameter requires all before it, unset ones default to r = 100 - p, 1-H = 100 and
+1-K = 0\. With only p set this reduces to random loss of p percent, setting r gives
+the Simple Gilbert model: every packet in the bad state is lost, none in the good state\.
+
+
+
+*Type:*
+submodule
+
+
+
+## veths\.\<name>\.netem\.loss\.gemodel\.oneMinusH
+
+
+
+1-H, the loss probability in the bad state\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.loss\.gemodel\.oneMinusK
+
+
+
+1-K, the loss probability in the good state\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.loss\.gemodel\.p
+
+
+
+PERCENT (shown as p by ` tc qdisc show `), the per-packet probability of moving
+from the good to the bad state\. Not, as tc-netem(8) puts it, the probability
+of starting in the bad state\.
+
+
+
+*Type:*
+integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+## veths\.\<name>\.netem\.loss\.gemodel\.r
+
+
+
+R, the per-packet probability of moving from the bad to the good state\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.loss\.random
+
+
+
+Independent random loss, ` loss random PERCENT [ CORRELATION ] `\.
+The legacy form ` loss PERCENT ` is the same model\.
+
+
+
+*Type:*
+submodule
+
+
+
+## veths\.\<name>\.netem\.loss\.random\.correlation
+
+
+
+CORRELATION in percent, how much the previous random value biases the next one\.
+Only approximates burst losses, prefer ` state ` or ` gemodel ` for that\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.loss\.random\.percent
+
+
+
+PERCENT, the probability in percent that a packet is lost\.
+
+
+
+*Type:*
+integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+## veths\.\<name>\.netem\.loss\.state
+
+
+
+4-state Markov chain, ` loss state P13 [ P31 [ P32 [ P23 [ P14 ] ] ] ] `\.
+The states are 1 packet received within a gap, 2 packet received within a burst,
+3 packet lost within a burst and 4 isolated packet loss within a gap\.
+pXY is the per-packet probability in percent of moving from state X to state Y\.
+As with tc, an optional parameter requires all before it, unset ones default to
+p31 = 100 - p13, p32 = 0, p23 = 100 and p14 = 0\.
+
+
+
+*Type:*
+submodule
+
+
+
+## veths\.\<name>\.netem\.loss\.state\.p13
+
+
+
+P13, from 1 (received in gap) to 3 (lost in burst): a loss burst starts\.
+
+
+
+*Type:*
+integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+## veths\.\<name>\.netem\.loss\.state\.p14
+
+
+
+P14, from 1 (received in gap) to 4 (isolated loss)\. State 4 always returns to 1\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.loss\.state\.p23
+
+
+
+P23, from 2 (received in burst) to 3 (lost in burst)\. State 2 has no other exit, so 0 makes it absorbing\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.loss\.state\.p31
+
+
+
+P31, from 3 (lost in burst) to 1 (received in gap): the burst ends\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.netem\.loss\.state\.p32
+
+
+
+P32, from 3 (lost in burst) to 2 (received in burst)\.
+
+
+
+*Type:*
+null or integer or floating point number between 0 and 100 (both inclusive)
 
 
 
