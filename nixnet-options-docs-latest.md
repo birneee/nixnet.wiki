@@ -2872,12 +2872,12 @@ null
 
 
 
-Rate limit in Mbit/s\.
+Rate limit in Mbit/s, fractions allowed (e\.g\. 0\.5)\.
 
 
 
 *Type:*
-null or signed integer
+null or signed integer or floating point number
 
 
 
@@ -4775,12 +4775,12 @@ null
 
 
 
-Rate limit in Mbit/s\.
+Rate limit in Mbit/s, fractions allowed (e\.g\. 0\.5)\.
 
 
 
 *Type:*
-null or signed integer
+null or signed integer or floating point number
 
 
 
