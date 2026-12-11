@@ -2448,11 +2448,33 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs
 
 
 
-netem traffic shaping parameters\. Overrides veth-level netem\.
+Qdiscs by name, chained via parent, merged over the veth-level qdisc of the same name:
+fields of the same kind are inherited, another kind replaces it, null removes it\.
+
+
+
+*Type:*
+attribute set of (null or (submodule))
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem
+
+
+
+Network emulator qdisc (delay, loss, rate), see tc-netem(8)\. Acts on whole GSO packets of up to 64 KB, a tbf parent splits them into their segments\. Exactly one kind per qdisc\.
 
 
 
@@ -2469,28 +2491,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.autoLimit
-
-
-
-Compute queue limit from bandwidth-delay product\. Requires delayMs and rateMbit\. Defaults to false if not set on link or interface level\.
-
-
-
-*Type:*
-null or boolean
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.delayMs
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.delayMs
 
 
 
@@ -2511,7 +2512,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.ecn
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.ecn
 
 
 
@@ -2532,15 +2533,14 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.extraArgs
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.extraArgs
 
 
 
-Extra arguments appended verbatim to this interface’s
-` tc qdisc add dev <iface> root netem ... ` invocation, e\.g\.
+Extra arguments appended verbatim to the ` tc qdisc ... netem ` invocation, e\.g\.
 ` [ "delay" "10ms" "2ms" "distribution" "normal" ] ` or ` [ "duplicate" "1%" ] `\.
 Escape hatch for tc-netem(8) parameters not otherwise modeled, which must not
-repeat a modeled one\. Interface-level only, not available on ` veths.<name>.netem `\.
+repeat a modeled one\.
 
 
 
@@ -2557,16 +2557,20 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.limit
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.extraLimitPackets
 
 
 
-Queue size in packets\. Takes precedence over autoLimit\.
+Queue size in packets on top of the bandwidth-delay product, i\.e\. the buffer of the
+emulated bottleneck\. With 0 the queue just holds the packets in flight, with more
+they queue up as in a router buffer\. Requires delayMs and rateMbit\. The
+bandwidth-delay product is counted in packets of the interface’s mtu, smaller
+packets fill the queue earlier, GSO packets later\. Exclusive with limitPackets\.
 
 
 
 *Type:*
-null or signed integer
+null or (unsigned integer, meaning >=0)
 
 
 
@@ -2578,7 +2582,29 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.limitPackets
+
+
+
+Queue size in packets (` limit `), counting delayed packets too, regardless of their
+size, so a GSO packet counts as one\. Exclusive with extraLimitPackets\.
+
+
+
+*Type:*
+null or (positive integer, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss
 
 
 
@@ -2609,7 +2635,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel
 
 
 
@@ -2626,7 +2652,7 @@ submodule
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel\.oneMinusH
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel\.oneMinusH
 
 
 
@@ -2647,7 +2673,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel\.oneMinusK
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel\.oneMinusK
 
 
 
@@ -2668,7 +2694,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel\.p
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel\.p
 
 
 
@@ -2683,7 +2709,7 @@ integer or floating point number between 0 and 100 (both inclusive)
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.gemodel\.r
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel\.r
 
 
 
@@ -2704,7 +2730,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.random
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.random
 
 
 
@@ -2718,7 +2744,7 @@ submodule
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.random\.correlation
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.random\.correlation
 
 
 
@@ -2740,7 +2766,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.random\.percent
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.random\.percent
 
 
 
@@ -2753,7 +2779,7 @@ integer or floating point number between 0 and 100 (both inclusive)
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state
 
 
 
@@ -2771,7 +2797,7 @@ submodule
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p13
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p13
 
 
 
@@ -2784,7 +2810,7 @@ integer or floating point number between 0 and 100 (both inclusive)
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p14
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p14
 
 
 
@@ -2805,7 +2831,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p23
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p23
 
 
 
@@ -2826,7 +2852,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p31
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p31
 
 
 
@@ -2847,7 +2873,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.loss\.state\.p32
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p32
 
 
 
@@ -2868,7 +2894,7 @@ null
 
 
 
-## nodes\.\<name>\.networking\.interfaces\.\<name>\.netem\.rateMbit
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.netem\.rateMbit
 
 
 
@@ -2877,7 +2903,171 @@ Rate limit in Mbit/s, fractions allowed (e\.g\. 0\.5)\.
 
 
 *Type:*
-null or signed integer or floating point number
+null or (positive integer or floating point number, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.parent
+
+
+
+Name of the parent qdisc, of which this is the only child\. Unset or “root” for the
+root qdisc, “root” also overriding an inherited parent\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.tbf
+
+
+
+Token bucket filter qdisc, see tc-tbf(8)\. Exactly one kind per qdisc\.
+
+
+
+*Type:*
+null or (submodule)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.tbf\.burstBytes
+
+
+
+Bucket size in bytes (` burst `), as rounded by tc also the largest packet tbf passes on:
+larger GSO packets are split into their segments, other larger packets are dropped\.
+At least the largest frame (the interface’s mtu + 14), smaller than a GSO packet
+to split it\. Required\.
+
+
+
+*Type:*
+null or (positive integer, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.tbf\.extraArgs
+
+
+
+Extra arguments appended verbatim to the ` tc qdisc ... tbf ` invocation, for tc-tbf(8) parameters not otherwise modeled\.
+
+
+
+*Type:*
+null or (list of string)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+*Example:*
+
+```nix
+[
+  "peakrate"
+  "1gbit"
+  "mtu"
+  "1514"
+]
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.tbf\.latencyMs
+
+
+
+Maximum time a packet may wait in the queue (` latency `)\. Exactly one of limitBytes and latencyMs\.
+
+
+
+*Type:*
+null or (positive integer or floating point number, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.tbf\.limitBytes
+
+
+
+Queue size in bytes (` limit `)\. Exactly one of limitBytes and latencyMs\.
+
+
+
+*Type:*
+null or (positive integer, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## nodes\.\<name>\.networking\.interfaces\.\<name>\.qdiscs\.\<name>\.tbf\.rateMbit
+
+
+
+Token rate in Mbit/s (` rate `), fractions allowed (e\.g\. 0\.5)\. Required\.
+
+
+
+*Type:*
+null or (positive integer or floating point number, meaning >0)
 
 
 
@@ -4098,8 +4288,6 @@ null
 
 ## veths\.\<name>\.ethtool\.txFlowControl
 
-
-
 Specifies whether TX pause should be enabled\.
 
 
@@ -4266,6 +4454,8 @@ null
 
 ## veths\.\<name>\.link\.multicast
 
+
+
 Set/unset IFF_MULTICAST (whether the interface is deemed multicast-capable)\.
 
 
@@ -4376,11 +4566,47 @@ null
 
 
 
-## veths\.\<name>\.netem
+## veths\.\<name>\.qdiscs
 
 
 
-netem traffic shaping parameters applied to both endpoints\. Individual fields can be overridden per interface via networking\.interfaces\. extraArgs is interface-level only\.
+Qdiscs applied to both endpoints by name, chained via parent\. Overridden per interface and name via networking\.interfaces\.
+
+
+
+*Type:*
+attribute set of (null or (submodule))
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  shaper.tbf = { rateMbit = 100; burstBytes = 1514; limitBytes = 1000000; };
+  emulator = {
+    parent = "shaper";
+    netem = { delayMs = 10; loss.random.percent = 0.5; };
+  };
+}
+
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.netem
+
+
+
+Network emulator qdisc (delay, loss, rate), see tc-netem(8)\. Acts on whole GSO packets of up to 64 KB, a tbf parent splits them into their segments\. Exactly one kind per qdisc\.
 
 
 
@@ -4397,28 +4623,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.autoLimit
-
-
-
-Compute queue limit from bandwidth-delay product\. Requires delayMs and rateMbit\. Defaults to false if not set on link or interface level\.
-
-
-
-*Type:*
-null or boolean
-
-
-
-*Default:*
-
-```nix
-null
-```
-
-
-
-## veths\.\<name>\.netem\.delayMs
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.delayMs
 
 
 
@@ -4439,7 +4644,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.ecn
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.ecn
 
 
 
@@ -4460,16 +4665,19 @@ null
 
 
 
-## veths\.\<name>\.netem\.limit
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.extraArgs
 
 
 
-Queue size in packets\. Takes precedence over autoLimit\.
+Extra arguments appended verbatim to the ` tc qdisc ... netem ` invocation, e\.g\.
+` [ "delay" "10ms" "2ms" "distribution" "normal" ] ` or ` [ "duplicate" "1%" ] `\.
+Escape hatch for tc-netem(8) parameters not otherwise modeled, which must not
+repeat a modeled one\.
 
 
 
 *Type:*
-null or signed integer
+null or (list of string)
 
 
 
@@ -4481,7 +4689,54 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.extraLimitPackets
+
+
+
+Queue size in packets on top of the bandwidth-delay product, i\.e\. the buffer of the
+emulated bottleneck\. With 0 the queue just holds the packets in flight, with more
+they queue up as in a router buffer\. Requires delayMs and rateMbit\. The
+bandwidth-delay product is counted in packets of the interface’s mtu, smaller
+packets fill the queue earlier, GSO packets later\. Exclusive with limitPackets\.
+
+
+
+*Type:*
+null or (unsigned integer, meaning >=0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.limitPackets
+
+
+
+Queue size in packets (` limit `), counting delayed packets too, regardless of their
+size, so a GSO packet counts as one\. Exclusive with extraLimitPackets\.
+
+
+
+*Type:*
+null or (positive integer, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss
 
 
 
@@ -4512,7 +4767,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss\.gemodel
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel
 
 
 
@@ -4529,7 +4784,7 @@ submodule
 
 
 
-## veths\.\<name>\.netem\.loss\.gemodel\.oneMinusH
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel\.oneMinusH
 
 
 
@@ -4550,7 +4805,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss\.gemodel\.oneMinusK
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel\.oneMinusK
 
 
 
@@ -4571,7 +4826,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss\.gemodel\.p
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel\.p
 
 
 
@@ -4586,7 +4841,7 @@ integer or floating point number between 0 and 100 (both inclusive)
 
 
 
-## veths\.\<name>\.netem\.loss\.gemodel\.r
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.gemodel\.r
 
 
 
@@ -4607,7 +4862,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss\.random
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.random
 
 
 
@@ -4621,7 +4876,7 @@ submodule
 
 
 
-## veths\.\<name>\.netem\.loss\.random\.correlation
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.random\.correlation
 
 
 
@@ -4643,7 +4898,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss\.random\.percent
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.random\.percent
 
 
 
@@ -4656,7 +4911,7 @@ integer or floating point number between 0 and 100 (both inclusive)
 
 
 
-## veths\.\<name>\.netem\.loss\.state
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state
 
 
 
@@ -4674,7 +4929,7 @@ submodule
 
 
 
-## veths\.\<name>\.netem\.loss\.state\.p13
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p13
 
 
 
@@ -4687,7 +4942,7 @@ integer or floating point number between 0 and 100 (both inclusive)
 
 
 
-## veths\.\<name>\.netem\.loss\.state\.p14
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p14
 
 
 
@@ -4708,7 +4963,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss\.state\.p23
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p23
 
 
 
@@ -4729,7 +4984,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss\.state\.p31
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p31
 
 
 
@@ -4750,7 +5005,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.loss\.state\.p32
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.loss\.state\.p32
 
 
 
@@ -4771,7 +5026,7 @@ null
 
 
 
-## veths\.\<name>\.netem\.rateMbit
+## veths\.\<name>\.qdiscs\.\<name>\.netem\.rateMbit
 
 
 
@@ -4780,7 +5035,171 @@ Rate limit in Mbit/s, fractions allowed (e\.g\. 0\.5)\.
 
 
 *Type:*
-null or signed integer or floating point number
+null or (positive integer or floating point number, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.parent
+
+
+
+Name of the parent qdisc, of which this is the only child\. Unset or “root” for the
+root qdisc, “root” also overriding an inherited parent\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.tbf
+
+
+
+Token bucket filter qdisc, see tc-tbf(8)\. Exactly one kind per qdisc\.
+
+
+
+*Type:*
+null or (submodule)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.tbf\.burstBytes
+
+
+
+Bucket size in bytes (` burst `), as rounded by tc also the largest packet tbf passes on:
+larger GSO packets are split into their segments, other larger packets are dropped\.
+At least the largest frame (the interface’s mtu + 14), smaller than a GSO packet
+to split it\. Required\.
+
+
+
+*Type:*
+null or (positive integer, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.tbf\.extraArgs
+
+
+
+Extra arguments appended verbatim to the ` tc qdisc ... tbf ` invocation, for tc-tbf(8) parameters not otherwise modeled\.
+
+
+
+*Type:*
+null or (list of string)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+*Example:*
+
+```nix
+[
+  "peakrate"
+  "1gbit"
+  "mtu"
+  "1514"
+]
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.tbf\.latencyMs
+
+
+
+Maximum time a packet may wait in the queue (` latency `)\. Exactly one of limitBytes and latencyMs\.
+
+
+
+*Type:*
+null or (positive integer or floating point number, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.tbf\.limitBytes
+
+
+
+Queue size in bytes (` limit `)\. Exactly one of limitBytes and latencyMs\.
+
+
+
+*Type:*
+null or (positive integer, meaning >0)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+## veths\.\<name>\.qdiscs\.\<name>\.tbf\.rateMbit
+
+
+
+Token rate in Mbit/s (` rate `), fractions allowed (e\.g\. 0\.5)\. Required\.
+
+
+
+*Type:*
+null or (positive integer or floating point number, meaning >0)
 
 
 
